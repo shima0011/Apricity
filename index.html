@@ -51,6 +51,8 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 .px button{height:26px;margin:0;padding:0;border:1px solid #c59a7e;border-radius:3px;min-width:0}.px{line-height:26px}
 .plan{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin-bottom:14px}
 .li{display:flex;gap:6px;align-items:center;border-top:1px dashed var(--sand)}.li span{flex:1}.li button{width:auto;padding:4px 10px;font-size:14px}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}.cells.seven{grid-template-columns:repeat(7,1fr)}.cells button{margin:0;padding:6px 0;background:var(--sand);color:var(--ink)}
+select{font:inherit;width:100%;padding:10px;border-radius:14px}
 </style></head><body>
 <p id="msg" role="status">جاري التحميل…</p>
 <div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
@@ -63,20 +65,22 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 <section class="part"><h2 id="date"></h2></section>
 <section class="part"><h2>ثوابت الليلة</h2><div id="slotHome"></div></section>
 <section class="part"><h2>خطتي الحالية</h2><div id="planHome"></div></section>
-<section class="part"><h2>الأسبوع ده</h2><p>المنحنى حيظهر لما تبدي تعلّمي</p></section>
+<section class="part"><h2>الأسبوع ده</h2><div id="weekHome"></div></section>
 <section class="part"><h2>الأقسام</h2><div class="grid" id="tiles"></div></section></div>
 <div data-p="day" hidden><h2>يومي</h2><div id="slotDay"></div><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>حاجة ممتنة ليها</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
 <div data-p="plans" hidden><h2>خططي</h2><div id="plans"></div></div>
-<div data-p="progress" hidden><h2>تقدمي</h2><p>هنا حتظهر المنحنيات.</p></div>
+<div data-p="progress" hidden><h2>تقدمي</h2><div id="prog"></div></div>
 <div data-p="books" hidden><h2>رف الكتب</h2><p>أضغطي كتاب لمن تخلصيهو وأكتبي اسمو.</p><div class="shelves" id="books"></div></div>
 <div data-p="goals" hidden><h2>هدف كل شهر</h2><p>أكتبي الهدف تحت، ولو حققتيهو أضغطي السداسي.</p><div class="hex" id="hex"></div><div id="goalList"></div></div>
 <div data-p="pixels" hidden><h2>بكسلز 2027</h2><p>١. أختاري شنو بتلوني. ٢. أختاري اللون. ٣. أضغطي المربع.</p><div id="what" class="chips"></div><div id="key" class="chips"></div><div class="px" id="px"></div></div>
+<div data-p="gen" hidden><div id="gen"></div></div>
 <div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
 <section class="part"><h2>الإعدادات</h2><button id="backup">نسخة احتياطية</button><button id="out" class="soft">تسجيل خروج</button></section></div>
 </main><nav></nav></div>
 <script type="module">
 import {firebaseConfig} from "./config.js";
 const $=s=>document.querySelector(s), msg=t=>$('#msg').textContent=t, V="https://www.gstatic.com/firebasejs/12.0.0/";
+let progDraw=()=>{};
 let plansDraw=()=>{};
 let openPage=n=>msg(n+': لسه ما بنيناه');
 const names=['الفيجن بورد','رسالة أهدافي','رسالة آخر السنة','أولوياتي','رف الكتب','رف الأبواب','البكسلز','أهداف الشهور','أول مرة','الشهور','المذاكرة','العناية','رمضان','مراجعة السنة'];
@@ -98,7 +102,7 @@ c=card('نومي','sleep');for(const [k,n] of [['slept','نمت'],['woke','صح�
 c=card('مزاجي اليوم','mood');const face=['😄','🙂','😒','😮‍💨','😞'];moods.forEach((m,i)=>{btn(c,face[i],'mood',i+1);c.lastChild.append(el('small',m))});
 function paint(){box.querySelectorAll('button').forEach(b=>{const on=data[b.dataset.k]==b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});for(const k of ['slept','woke'])box.querySelector('#'+k).value=data[k]||''}
 const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
-function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0);if(p==='plans'||p==='home')plansDraw()}
+function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0);if(p==='plans'||p==='home')plansDraw();if(p==='progress'||p==='home')progDraw()}
 for(const [k,v] of Object.entries(tabs)){const b=document.createElement('button');b.id='t-'+k;b.textContent=v;b.onclick=()=>show(k);$('nav').append(b)}
 $('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const today=()=>{const d=new Date();return 'day_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -146,8 +150,8 @@ async function start(){
   const today=(box,id)=>(all[id].items||[]).forEach((it,i)=>{if(!it.days.includes(wd))return;const k=id+'_'+i,b=mk(box,'button',it.t+(it.n>1?' × '+it.n:''),'soft'+(done[k]?' done':''));b.onclick=()=>{done[k]=!done[k];b.classList.toggle('done',done[k]);put(day.id,{done:{[k]:done[k]}})}});
   const h=$('#planHome');h.textContent='';open.forEach(id=>{mk(h,'b',all[id].name);today(h,id)});if(!open.length)mk(h,'p','لسه ما في خطة، نزليها من خططي');
   const box=$('#plans');box.textContent='';
-  const f=mk(box,'div','','plan');mk(f,'b','خطة جديدة');const nm=inp(f,'اسم الخطة');mk(f,'small','من');const from=inp(f,'من','date');mk(f,'small','لي');const to=inp(f,'لي','date');
-  mk(f,'button','أضيفي الخطة').onclick=()=>{if(nm.value.trim())save('plan_'+Date.now(),{name:nm.value.trim(),from:from.value,to:to.value,items:[],products:[]})};
+  const f=mk(box,'div','','plan');mk(f,'b','خطة جديدة');const nm=inp(f,'اسم الخطة'),ty=mk(f,'select');['دراسة','عناية','تانية'].forEach(x=>mk(ty,'option',x));mk(f,'small','من');const from=inp(f,'من','date');mk(f,'small','لي');const to=inp(f,'لي','date');
+  mk(f,'button','أضيفي الخطة').onclick=()=>{if(nm.value.trim())save('plan_'+Date.now(),{name:nm.value.trim(),type:ty.value,from:from.value,to:to.value,items:[],products:[]})};
   for(const id of [...open].reverse()){const P=all[id],c=mk(box,'div','','plan');mk(c,'h2',P.name);mk(c,'small',(P.from||'')+' ← '+(P.to||''));
    mk(c,'p','المطلوب اليوم');today(c,id);
    const items=P.items||[];items.forEach((it,i)=>{if(!it.days.length)return;const r=mk(c,'div','','li');mk(r,'span',it.t+' ('+it.days.map(d=>dn[d]).join('، ')+')');mk(r,'button','✕').onclick=()=>{if(confirm('تمسحي '+it.t+'؟'))save(id,{items:items.map((x,j)=>j===i?{...x,days:[]}:x)})}});
@@ -162,11 +166,54 @@ async function start(){
    const count=Object.values(all).reduce((s,d)=>s+Object.entries(d.done||{}).filter(([k,v])=>v&&k.startsWith(id+'_')).length,0);
    mk(c,'p','من '+(P.from||'')+' لي '+(P.to||''));mk(c,'p','علّمتي '+count+' مرة');mk(c,'p','النتيجة: '+(P.result||''));
    (P.items||[]).filter(x=>x.days.length).forEach(x=>mk(c,'p','• '+x.t));(P.products||[]).forEach(x=>mk(c,'p','🧴 '+x.n+(x.ok===1?' (نفع)':x.ok===2?' (ما نفع)':'')))}};
+ const E=(par,tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;if(tag==='button')e.type='button';par.append(e);return e};
+ const getAll=async()=>{const a={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>a[x.id]=x.data());return a};
+ const key=d=>'day_'+d.toLocaleDateString('en-CA'), pts=[0,1,.5,.25];
+ function score(all,d,cat){const x=all[key(d)];if(!x)return null;let got=0,max=0;const add=(v,m=1)=>{got+=v;max+=m};
+  if(!cat||cat==='دين'){for(const k in pr)add(pts[x[k]||0]);for(const k of ['am','pm','quran'])add(x[k]?1:0)}
+  if(!cat||cat==='عناية')add(x.water?1:0);
+  for(const [id,P] of Object.entries(all))if(id.startsWith('plan_')&&(!cat||P.type===cat)){const s0=key(d).slice(4);if((P.from&&s0<P.from)||(P.to&&s0>P.to))continue;(P.items||[]).forEach((it,i)=>{if(it.days.includes(d.getDay()))add((x.done||{})[id+'_'+i]?1:0)})}
+  return max?got/max*100:null}
+ const avg=a=>{a=a.filter(v=>v!==null);return a.length?a.reduce((x,y)=>x+y)/a.length:0};
+ const span=(all,a,b,cat)=>{const r=[];for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))r.push(score(all,d,cat));return r};
+ const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+ const chart=(box,vals,h=90)=>{const n=vals.length-1||1,pt=vals.map((v,i)=>(300-i*300/n-0)+','+(h-5-v*(h-10)/100)).join(' ');const w=E(box,'div');w.innerHTML=`<svg viewBox="-5 0 310 ${h}" width="100%"><polyline fill="none" stroke="#5f6b45" stroke-width="3" points="${pt}"/></svg>`;E(box,'small','آخر نقطة: '+Math.round(vals.at(-1))+'%')};
+ let mode=7;
+ progDraw=async()=>{if(!uid)return;const all=await getAll(),h=$('#weekHome');h.textContent='';chart(h,span(all,ago(6),ago(0)).map(v=>v||0),70);
+  const b=$('#prog');b.textContent='';const ch=E(b,'div','','chips');[['أسبوعي',7],['شهري',30],['سنوي',365]].forEach(([t,n])=>{const x=E(ch,'button',t,mode===n?'on':'');x.onclick=()=>{mode=n;progDraw()}});
+  const count=mode===365?3:8, series=cat=>Array.from({length:count},(_,i)=>{const o=(count-1-i)*mode;return avg(span(all,ago(o+mode-1),ago(o),cat))});
+  for(const [t,cat] of [['العمومي'],['ربنا والروتين','دين'],['جسمي واهتمامي','عناية'],['دراستي','دراسة']]){const c=E(b,'div','','plan');E(c,'b',t);chart(c,series(cat),cat?60:110)}
+  const t=new Date(),m=E(b,'div','','plan');E(m,'b','الشهر دا والفات');
+  for(const [n,off] of [['الشهر دا',0],['الفات',1]]){const a=new Date(t.getFullYear(),t.getMonth()-off,1,12),z=off?new Date(t.getFullYear(),t.getMonth(),0,12):ago(0),v=span(all,a,z),w=[];for(let i=0;i<v.length;i+=7)w.push(Math.round(avg(v.slice(i,i+7))));let run_=0,best=0;v.forEach(x=>{run_=x>=50?run_+1:0;best=Math.max(best,run_)});E(m,'p',`${n}: أحسن أسبوع ${Math.max(...w)}%، أضعف ${Math.min(...w)}%، أطول سلسلة ${best} يوم`)}};
+ const area=(c,label,id,k,d,rows=2)=>{E(c,'p',label);const t=E(c,'textarea');t.rows=rows;t.value=d[k]||'';t.setAttribute('aria-label',label);t.onchange=()=>{d[k]=t.value;put(id,{[k]:t.value})}};
+ const listing=(c,label,id,d,dated)=>{E(c,'b',label);const L=d.list||(d.list=[]),ul=E(c,'div'),i=E(c,'input');i.placeholder='أكتبي هنا';const when=dated?E(c,'input'):null;if(when)when.type='date';
+  const draw=()=>{ul.textContent='';L.forEach((x,n)=>{const r=E(ul,'div','','li');E(r,'span',x.t+(x.d?' - '+x.d:''));if(!dated)E(r,'button',x.ok?'✓':'○').onclick=()=>{x.ok=!x.ok;draw();put(id,{list:L})};E(r,'button','✕').onclick=()=>{if(confirm('تمسحي؟')){L.splice(n,1);draw();put(id,{list:L})}}})};draw();
+  E(c,'button','أضيفي').onclick=()=>{if(!i.value.trim())return;L.push({t:i.value.trim(),d:when?when.value:''});i.value='';draw();put(id,{list:L})}};
+ const cells=(c,n,id,d,k)=>{const g=E(c,'div','','cells');for(let i=1;i<=n;i++){const x=E(g,'button',String(i),d[k+i]?'done':'');x.onclick=()=>{d[k+i]=!d[k+i];x.classList.toggle('done');put(id,{[k+i]:d[k+i]})}}};
+ const pri=[['rel','علاقتي بربنا والروتين',3],['body','جسمي واهتمامي بنفسي',2],['fam','أهلي وصحباتي',3],['study','دراستي',6]];
+ const scores=(c,d)=>pri.forEach(([k,n,v])=>{E(c,'p',`${n} - البداية: ${v}/10`);const i=E(c,'input');i.type='number';i.min=0;i.max=10;i.placeholder='درجة آخر السنة';i.value=d[k]??'';i.onchange=()=>put('prio',{[k]:i.value})});
+ const card=()=>E($('#gen'),'div','','plan');
+ const G={
+  'أولوياتي':async()=>scores(card(),await read('prio')),
+  'رسالة أهدافي':async()=>area(card(),'رسالة لنفسي عن أهدافي','goalletter','t',await read('goalletter'),12),
+  'أول مرة':async()=>listing(card(),'أول مرة','first',await read('first'),true),
+  'رف الأبواب':async()=>listing(card(),'المواد والأبواب (أضغطي ○ لمن الباب يخلص)','chapters',await read('chapters')),
+  'رسالة آخر السنة':async()=>{const c=card(),sr=fs.doc(db,'users',uid,'sealed','letter'),f=await read('flag');
+   if(new Date()>=new Date(2027,11,31)){const x=await fs.getDoc(sr);E(c,'p',x.data()?.t||'ما في رسالة');return}
+   if(f.sealed){E(c,'p','🔒 رسالتك مقفولة لحدي 31 ديسمبر 2027');return}
+   const t=E(c,'textarea');t.rows=12;t.placeholder='أكتبي لنفسك';E(c,'button','أقفلي الرسالة').onclick=()=>{if(t.value.trim()&&confirm('بعد القفل ما بتقدري تعدليها. متأكدة؟'))run(async()=>{await fs.setDoc(sr,{t:t.value});await fs.setDoc(ref('flag'),{sealed:true});openPage('رسالة آخر السنة')})}},
+  'الشهور':async()=>{const sel=card(),i=E(sel,'input');i.type='month';i.value='2027-01';const body=E($('#gen'),'div');const load=async()=>{const v=i.value;if(!v)return;const id='month_'+v,d=await read(id);body.textContent='';const c=E(body,'div','','plan'),[y,m]=v.split('-').map(Number),g=E(c,'div','','cells seven');['ح','ن','ث','ر','خ','ج','س'].forEach(x=>E(g,'b',x));for(let n=0;n<new Date(y,m-1,1).getDay();n++)E(g,'span');for(let n=1;n<=new Date(y,m,0).getDate();n++)E(g,'span',String(n));
+     for(const [k,l] of [['goal','هدف الشهر'],['t1','أهم حاجة ١'],['t2','أهم حاجة ٢'],['t3','أهم حاجة ٣'],['happened','شنو الحصل'],['learned','شنو اتعلمت'],['best','أحلى لحظة']])area(c,l,id,k,d)};i.onchange=load;await load()},
+  'رمضان':async()=>{const d=await read('ramadan'),c=card(),start=d.start||'2027-02-08',left=Math.ceil((new Date(start+'T00:00')-new Date())/864e5);E(c,'h2',left>0?`باقي ${left} يوم لرمضان`:'رمضان كريم');E(c,'small','بداية رمضان (تقريبية، عدليها)');const i=E(c,'input');i.type='date';i.value=start;i.onchange=async()=>{await put('ramadan',{start:i.value});openPage('رمضان')};
+   for(const [k,l] of [['fast','الصيام'],['salah','الصلوات'],['taraweeh','التراويح'],['q','قراية القرآن'],['z','الأذكار'],['juz','ختمة القرآن (الأجزاء)']]){const b=card();E(b,'b',l);cells(b,30,'ramadan',d,k)}
+   const t=card();for(const [k,l] of [['goal','هدف رمضان في سطر'],['qadr','دعاء ليلة القدر'],['ten','العشر الأواخر وقيام الليل'],['eid','تجهيزات وذكريات العيد']])area(t,l,'ramadan',k,d);listing(card(),'دعواتي','duas',await read('duas'))},
+  'مراجعة السنة':async()=>{scores(card(),await read('prio'));const all=await getAll(),c=card();E(c,'b','السنة في أرقام');const days=Object.entries(all).filter(([k])=>k.startsWith('day_2027'));E(c,'p','أيام سجلتيها: '+days.length);E(c,'p','متوسط الالتزام: '+Math.round(avg(days.map(([k])=>score(all,new Date(k.slice(4)+'T12:00')))))+'%');E(c,'button','منحنى السنة').onclick=()=>{mode=365;show('progress')};E(c,'button','رسالتي المقفولة','soft').onclick=()=>openPage('رسالة آخر السنة')}};
+ for(const [n,f] of Object.entries(G))pages[n]=['gen',async()=>{$('#gen').textContent='';E($('#gen'),'h2',n);await f()}];
  au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
   const id=today();day=fs.doc(db,'users',uid,'data',id);
   write=v=>run(()=>fs.setDoc(day,v,{merge:true}),'اتحفظ ✓');
   document.onvisibilitychange=()=>{if(!document.hidden&&id!==today())location.reload()};
-  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';data=s;paint();box.disabled=false;$('#save').disabled=false;plansDraw()});});
+  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';data=s;paint();box.disabled=false;$('#save').disabled=false;plansDraw();progDraw()});});
 }
 start().catch(()=>msg('ما قدرت أحمّل، تأكدي من النت'));
 </script></body></html>
