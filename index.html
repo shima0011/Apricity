@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Apricity</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#5f6b45;--clay:#9c6247;--sand:#e6d8bd;--bg:#f4ecdd;--ink:#3b3427}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,sans-serif}
+h1,h2{font-family:'El Messiri',serif;color:var(--olive);margin:0 0 10px}
+main,#auth{max-width:520px;margin:auto;padding:18px 18px 100px}
+input,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:14px;border:1px solid var(--sand);background:#fffaf0;color:var(--ink)}
+button{background:var(--olive);color:#fff;border:0;cursor:pointer}
+button.soft{background:var(--sand);color:var(--ink)}
+.board{min-height:calc(100svh - 120px);display:grid;place-content:center;text-align:center;border-radius:200px 200px 24px 24px;background:var(--clay);color:#fff8ec;padding:30px}
+.board h2{color:inherit}
+section.part{margin-top:28px;border-top:1px solid var(--sand);padding-top:16px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--sand);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--ink);margin:0;font-size:14px;padding:10px 2px}
+nav button.on{background:var(--olive);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#msg{color:var(--clay);text-align:center;padding:0 12px}
+</style></head><body>
+<p id="msg" role="status">جاري التحميل…</p>
+<div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
+<input id="email" type="email" placeholder="الإيميل" dir="ltr">
+<input id="pass" type="password" placeholder="كلمة السر (6 خانات أو أكتر)" dir="ltr">
+<button id="in">دخول</button><button id="up" class="soft">حساب جديد</button><button id="reset" class="soft">نسيت كلمة السر</button></div>
+<div id="app" hidden><main>
+<div data-p="home">
+<div class="board"><h2>الفيجن بورد</h2><p>هنا حتكون صورك وكلماتك</p></div>
+<section class="part"><h2 id="date"></h2></section>
+<section class="part"><h2>ثوابت الليلة</h2><p>جاية في الخطوة التالية</p></section>
+<section class="part"><h2>خطتي الحالية</h2><p>لسه ما في خطة</p></section>
+<section class="part"><h2>الأسبوع ده</h2><p>المنحنى حيظهر لما تبدي تعلّمي</p></section>
+<section class="part"><h2>الأقسام</h2><div class="grid" id="tiles"></div></section></div>
+<div data-p="day" hidden><h2>يومي</h2><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>حاجة ممتنة ليها</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
+<div data-p="plans" hidden><h2>خططي</h2><p>هنا حتنزلي خططك.</p></div>
+<div data-p="progress" hidden><h2>تقدمي</h2><p>هنا حتظهر المنحنيات.</p></div>
+<div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
+<section class="part"><h2>الإعدادات</h2><button id="backup">نسخة احتياطية</button><button id="out" class="soft">تسجيل خروج</button></section></div>
+</main><nav></nav></div>
+<script type="module">
+import {firebaseConfig} from "./config.js";
+const $=s=>document.querySelector(s), msg=t=>$('#msg').textContent=t, V="https://www.gstatic.com/firebasejs/12.0.0/";
+const names=['الفيجن بورد','رسالة أهدافي','رسالة آخر السنة','أولوياتي','رف الكتب','رف الأبواب','البكسلز','أهداف الشهور','أول مرة','الشهور','المذاكرة','العناية','رمضان','مراجعة السنة'];
+for(const box of ['#tiles','#all'])for(const n of names){const b=document.createElement('button');b.className='soft';b.textContent=n;b.onclick=()=>msg(n+': لسه ما بنيناه');$(box).append(b)}
+const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
+function show(p){document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0)}
+for(const [k,v] of Object.entries(tabs)){const b=document.createElement('button');b.id='t-'+k;b.textContent=v;b.onclick=()=>show(k);$('nav').append(b)}
+$('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const today=()=>{const d=new Date();return 'day_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function start(){
+ if(firebaseConfig.apiKey==='PASTE')return msg('لسه ما لصقتي إعدادات Firebase في ملف config.js');
+ const [A,au,fs]=await Promise.all(['app','auth','firestore'].map(n=>import(V+'firebase-'+n+'.js')));
+ const app=A.initializeApp(firebaseConfig), auth=au.getAuth(app), db=fs.getFirestore(app);
+ let uid, day;
+ const run=async(f,ok)=>{msg('لحظة…');try{await f();msg(ok||'')}catch(e){msg('ما نفع، راجعي البيانات والنت ('+(e.code||e.message)+')')}};
+ const creds=()=>[$('#email').value.trim(),$('#pass').value];
+ $('#in').onclick=()=>run(()=>au.signInWithEmailAndPassword(auth,...creds()));
+ $('#up').onclick=()=>run(()=>au.createUserWithEmailAndPassword(auth,...creds()));
+ $('#reset').onclick=()=>run(()=>au.sendPasswordResetEmail(auth,creds()[0]),'لو الإيميل مسجل حتصلك رسالة');
+ $('#out').onclick=()=>au.signOut(auth).then(()=>location.reload());
+ $('#save').onclick=()=>run(()=>fs.setDoc(day,{line:$('#line').value,thanks:$('#thanks').value},{merge:true}),'اتحفظ في السحابة');
+ $('#backup').onclick=()=>run(async()=>{const s=await fs.getDocs(fs.collection(db,'users',uid,'data'));const o={};s.forEach(d=>o[d.id]=d.data());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='apricity-backup.json';a.click()},'نزلت النسخة');
+ au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
+  day=fs.doc(db,'users',uid,'data',today());
+  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';$('#save').disabled=false});});
+}
+start().catch(()=>msg('ما قدرت أحمّل، تأكدي من النت'));
+</script></body></html>
