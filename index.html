@@ -34,6 +34,18 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 .px{display:grid;grid-template-columns:22px repeat(12,1fr);gap:2px;font-size:11px;text-align:center;line-height:14px}
 .px i{height:14px;border:1px solid #c59a7e;border-radius:2px}
 .done{background:var(--olive)!important;color:#fff!important}
+#fixed .card{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin:0 0 14px}
+.card h3{font:700 20px 'Aref Ruqaa',serif;color:var(--clay);margin:0 0 6px;text-align:center}
+.pl{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;justify-items:center;border-top:1px dashed var(--sand);padding:3px 0}.pl b{justify-self:start}
+#fixed .pl button{width:34px;height:34px;padding:0;border-radius:50%;background:#fffdf6;border:2px solid var(--olive);color:transparent}
+#fixed .pl button.on{background:var(--olive);color:#fff}
+.hab,.sleep{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.hab h3,.card.sleep h3,.card.mood h3{grid-column:1/-1}
+#fixed .hab button{margin:0;font-size:15px}
+.sleep label{text-align:center;min-width:0}.sleep input{padding:8px 4px}
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#fixed .mood button{background:none;color:var(--ink);font-size:28px;padding:4px 0;margin:0;border:2px solid transparent}
+#fixed .mood button small{display:block;font-size:11px}
+#fixed .mood button.on{background:#f0d5c3;border-color:var(--clay)}
 </style></head><body>
 <p id="msg" role="status">جاري التحميل…</p>
 <div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
@@ -71,10 +83,13 @@ let data={}, write=()=>{};
 const el=(t,txt)=>{const e=document.createElement(t);if(txt)e.textContent=txt;return e};
 const row=(label)=>{const r=el('div');r.className='row';if(label)r.append(el('b',label));box.append(r);return r};
 function btn(r,text,key,val){const b=el('button',text);b.type='button';b.dataset.k=key;b.dataset.v=val;b.onclick=()=>{data[key]=data[key]===val?0:val;paint();write({[key]:data[key]})};r.append(b)}
-for(const [k,n] of Object.entries(pr)){const r=row(n);btn(r,'في وقتها',k,1);btn(r,'متأخرة',k,2)}
-let r=row();for(const [k,n] of Object.entries(checks))btn(r,n,k,1);
-for(const [k,n] of [['slept','نمت الساعة'],['woke','صحيت الساعة']]){const r=row(n),i=el('input');i.type='time';i.id=k;i.style.flex=2;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};r.append(i)}
-box.append(el('p','مزاجي اليوم'));r=row();moods.forEach((m,i)=>btn(r,m,'mood',i+1));
+const card=(t,c)=>{const d=el('div');d.className='card '+c;d.append(el('h3',t));box.append(d);return d};
+const line=(c,label)=>{const r=el('div');r.className='pl';r.append(el('b',label));c.append(r);return r};
+let c=card('صلواتي','pray'), r=line(c,'');r.append(el('small','في وقتها'),el('small','متأخرة'));
+for(const [k,n] of Object.entries(pr)){r=line(c,n);btn(r,'✓',k,1);btn(r,'✓',k,2);[...r.querySelectorAll('button')].forEach((x,i)=>x.setAttribute('aria-label',n+(i?' متأخرة':' في وقتها')))}
+c=card('عاداتي','hab');const ic={am:'🌤️',pm:'🌙',quran:'📖',water:'💧'};for(const [k,n] of Object.entries(checks))btn(c,ic[k]+' '+n,k,1);
+c=card('نومي','sleep');for(const [k,n] of [['slept','نمت'],['woke','صحيت']]){const l=el('label',n),i=el('input');i.type='time';i.id=k;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};l.append(i);c.append(l)}
+c=card('مزاجي اليوم','mood');const face=['😄','🙂','😒','😮‍💨','😞'];moods.forEach((m,i)=>{btn(c,face[i],'mood',i+1);c.lastChild.append(el('small',m))});
 function paint(){box.querySelectorAll('button').forEach(b=>{const on=data[b.dataset.k]==b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});for(const k of ['slept','woke'])box.querySelector('#'+k).value=data[k]||''}
 const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
 function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0)}
