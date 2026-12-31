@@ -1,0 +1,129 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Apricity</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#5f6b45;--clay:#9c6247;--sand:#e6d8bd;--bg:#f4ecdd;--ink:#3b3427}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,sans-serif}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--olive);margin:0 0 10px}
+main,#auth{max-width:520px;margin:auto;padding:18px 18px 100px}
+input,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:14px;border:1px solid var(--sand);background:#fffaf0;color:var(--ink)}
+button{background:var(--olive);color:#fff;border:0;cursor:pointer}
+button.soft{background:var(--sand);color:var(--ink)}
+.board{min-height:calc(100svh - 120px);display:grid;place-content:center;text-align:center;border-radius:200px 200px 24px 24px;background:var(--clay);color:#fff8ec;padding:30px}
+.board h2{color:inherit}
+section.part{margin-top:28px;border-top:1px solid var(--sand);padding-top:16px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--sand);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--ink);margin:0;font-size:14px;padding:10px 2px}
+nav button.on{background:var(--olive);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#msg{position:fixed;top:8px;inset-inline:16px;z-index:5;margin:0;text-align:center;background:#fffaf0;color:var(--clay);border-radius:14px;padding:6px}#msg:empty{display:none}
+#fixed{border:0;padding:0;margin:0;min-width:0}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row b{flex:1;min-width:64px}
+#fixed button{width:auto;flex:1;background:var(--sand);color:var(--ink);padding:9px 8px}#fixed button.on{background:var(--olive);color:#fff}
+body{background:#fbf6ea radial-gradient(#d8cbae 1px,transparent 1.3px) 0 0/18px 18px}
+h1,h2{width:fit-content;background:linear-gradient(transparent 58%,#e9c9ac 58% 85%,transparent 85%);padding:0 10px}
+section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18px 6px 18px;padding:14px}
+.board{border:2px dashed #fff8ec;outline:8px solid var(--clay);margin:8px}
+#tiles,#all{grid-template-columns:repeat(3,1fr)}
+#tiles button,#all button{border-radius:60px 60px 10px 10px;min-height:105px;font-size:15px;padding:6px;margin:0;border-bottom:6px double #9c6247}
+.grid button:nth-child(3n){background:#dde0c4}.grid button:nth-child(3n+1){background:#f0d5c3}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);column-gap:0}
+.shelves button{height:110px;margin:14px 10px 0;width:auto;background:#fffdf6;color:var(--ink);border:2px solid var(--olive);border-radius:4px;box-shadow:0 8px 0 -1px var(--clay);font-size:14px;overflow:hidden}
+.hex{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hex button{aspect-ratio:1/1.1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--sand);color:var(--ink);padding:0;margin:0}
+.px{display:grid;grid-template-columns:22px repeat(12,1fr);gap:2px;font-size:11px;text-align:center;line-height:14px}
+.px i{height:14px;border:1px solid #c59a7e;border-radius:2px}
+.done{background:var(--olive)!important;color:#fff!important}
+#fixed .card{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin:0 0 14px}
+.card h3{font:700 20px 'Aref Ruqaa',serif;color:var(--clay);margin:0 0 6px;text-align:center}
+.pl{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;justify-items:center;border-top:1px dashed var(--sand);padding:3px 0}.pl b{justify-self:start}
+#fixed .pl button{width:34px;height:34px;padding:0;border-radius:50%;background:#fffdf6;border:2px solid var(--olive);color:transparent}
+#fixed .pl button.on{background:var(--olive);color:#fff}
+.hab,.sleep{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.hab h3,.card.sleep h3,.card.mood h3{grid-column:1/-1}
+#fixed .hab button{margin:0;font-size:15px}
+.sleep label{text-align:center;min-width:0}.sleep input{padding:8px 4px}
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#fixed .mood button{background:none;color:var(--ink);font-size:28px;padding:4px 0;margin:0;border:2px solid transparent}
+#fixed .mood button small{display:block;font-size:11px}
+#fixed .mood button.on{background:#f0d5c3;border-color:var(--clay)}
+</style></head><body>
+<p id="msg" role="status">جاري التحميل…</p>
+<div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
+<input id="email" type="email" placeholder="الإيميل" dir="ltr">
+<input id="pass" type="password" placeholder="كلمة السر (6 خانات أو أكتر)" dir="ltr">
+<button id="in">دخول</button><button id="up" class="soft">حساب جديد</button><button id="reset" class="soft">نسيت كلمة السر</button></div>
+<div id="app" hidden><template id="tpl"><fieldset id="fixed" disabled></fieldset></template><main>
+<div data-p="home">
+<div class="board"><h2>الفيجن بورد</h2><p>هنا حتكون صورك وكلماتك</p></div>
+<section class="part"><h2 id="date"></h2></section>
+<section class="part"><h2>ثوابت الليلة</h2><div id="slotHome"></div></section>
+<section class="part"><h2>خطتي الحالية</h2><p>لسه ما في خطة</p></section>
+<section class="part"><h2>الأسبوع ده</h2><p>المنحنى حيظهر لما تبدي تعلّمي</p></section>
+<section class="part"><h2>الأقسام</h2><div class="grid" id="tiles"></div></section></div>
+<div data-p="day" hidden><h2>يومي</h2><div id="slotDay"></div><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>حاجة ممتنة ليها</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
+<div data-p="plans" hidden><h2>خططي</h2><p>هنا حتنزلي خططك.</p></div>
+<div data-p="progress" hidden><h2>تقدمي</h2><p>هنا حتظهر المنحنيات.</p></div>
+<div data-p="books" hidden><h2>رف الكتب</h2><p>أضغطي كتاب لمن تخلصيهو وأكتبي اسمو.</p><div class="shelves" id="books"></div></div>
+<div data-p="goals" hidden><h2>هدف كل شهر</h2><p>أكتبي الهدف تحت، ولو حققتيهو أضغطي السداسي.</p><div class="hex" id="hex"></div><div id="goalList"></div></div>
+<div data-p="pixels" hidden><h2>Mood Pixels 2027</h2><p>بيتلون براهو من مزاجك كل يوم.</p><div id="key" class="row"></div><div class="px" id="px"></div></div>
+<div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
+<section class="part"><h2>الإعدادات</h2><button id="backup">نسخة احتياطية</button><button id="out" class="soft">تسجيل خروج</button></section></div>
+</main><nav></nav></div>
+<script type="module">
+import {firebaseConfig} from "./config.js";
+const $=s=>document.querySelector(s), msg=t=>$('#msg').textContent=t, V="https://www.gstatic.com/firebasejs/12.0.0/";
+let openPage=n=>msg(n+': لسه ما بنيناه');
+const names=['الفيجن بورد','رسالة أهدافي','رسالة آخر السنة','أولوياتي','رف الكتب','رف الأبواب','البكسلز','أهداف الشهور','أول مرة','الشهور','المذاكرة','العناية','رمضان','مراجعة السنة'];
+for(const box of ['#tiles','#all'])for(const n of names){const b=document.createElement('button');b.className='soft';b.textContent=n;b.onclick=()=>openPage(n);$(box).append(b)}
+const box=$('#tpl').content.firstElementChild;$('#slotHome').append(box);
+const pr={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+const checks={am:'أذكار الصباح',pm:'أذكار المساء',quran:'صفحة قرآن',water:'شربت موية'};
+const moods=['حلو شديد','عادي','زهجانة','تعبانة','كعب'];
+let data={}, write=()=>{};
+const el=(t,txt)=>{const e=document.createElement(t);if(txt)e.textContent=txt;return e};
+const row=(label)=>{const r=el('div');r.className='row';if(label)r.append(el('b',label));box.append(r);return r};
+function btn(r,text,key,val){const b=el('button',text);b.type='button';b.dataset.k=key;b.dataset.v=val;b.onclick=()=>{data[key]=data[key]===val?0:val;paint();write({[key]:data[key]})};r.append(b)}
+const card=(t,c)=>{const d=el('div');d.className='card '+c;d.append(el('h3',t));box.append(d);return d};
+const line=(c,label)=>{const r=el('div');r.className='pl';r.append(el('b',label));c.append(r);return r};
+let c=card('صلواتي','pray'), r=line(c,'');r.append(el('small','في وقتها'),el('small','متأخرة'));
+for(const [k,n] of Object.entries(pr)){r=line(c,n);btn(r,'✓',k,1);btn(r,'✓',k,2);[...r.querySelectorAll('button')].forEach((x,i)=>x.setAttribute('aria-label',n+(i?' متأخرة':' في وقتها')))}
+c=card('عاداتي','hab');const ic={am:'🌤️',pm:'🌙',quran:'📖',water:'💧'};for(const [k,n] of Object.entries(checks))btn(c,ic[k]+' '+n,k,1);
+c=card('نومي','sleep');for(const [k,n] of [['slept','نمت'],['woke','صحيت']]){const l=el('label',n),i=el('input');i.type='time';i.id=k;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};l.append(i);c.append(l)}
+c=card('مزاجي اليوم','mood');const face=['😄','🙂','😒','😮‍💨','😞'];moods.forEach((m,i)=>{btn(c,face[i],'mood',i+1);c.lastChild.append(el('small',m))});
+function paint(){box.querySelectorAll('button').forEach(b=>{const on=data[b.dataset.k]==b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});for(const k of ['slept','woke'])box.querySelector('#'+k).value=data[k]||''}
+const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
+function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0)}
+for(const [k,v] of Object.entries(tabs)){const b=document.createElement('button');b.id='t-'+k;b.textContent=v;b.onclick=()=>show(k);$('nav').append(b)}
+$('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const today=()=>{const d=new Date();return 'day_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function start(){
+ if(firebaseConfig.apiKey==='PASTE')return msg('لسه ما لصقتي إعدادات Firebase في ملف config.js');
+ const [A,au,fs]=await Promise.all(['app','auth','firestore'].map(n=>import(V+'firebase-'+n+'.js')));
+ const app=A.initializeApp(firebaseConfig), auth=au.getAuth(app), db=fs.getFirestore(app);
+ let uid, day;
+ const run=async(f,ok)=>{msg('لحظة…');try{await f();msg(ok||'')}catch(e){msg('ما نفع، راجعي البيانات والنت ('+(e.code||e.message)+')')}};
+ const creds=()=>[$('#email').value.trim(),$('#pass').value];
+ $('#in').onclick=()=>run(()=>au.signInWithEmailAndPassword(auth,...creds()));
+ $('#up').onclick=()=>run(()=>au.createUserWithEmailAndPassword(auth,...creds()));
+ $('#reset').onclick=()=>run(()=>au.sendPasswordResetEmail(auth,creds()[0]),'لو الإيميل مسجل حتصلك رسالة');
+ $('#out').onclick=()=>au.signOut(auth).then(()=>location.reload());
+ $('#save').onclick=()=>run(()=>fs.setDoc(day,{line:$('#line').value,thanks:$('#thanks').value},{merge:true}),'اتحفظ في السحابة');
+ $('#backup').onclick=()=>run(async()=>{const s=await fs.getDocs(fs.collection(db,'users',uid,'data'));const o={};s.forEach(d=>o[d.id]=d.data());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='apricity-backup.json';a.click()},'نزلت النسخة');
+ const soon=openPage, ref=id=>fs.doc(db,'users',uid,'data',id), read=async id=>(await fs.getDoc(ref(id))).data()||{};
+ const put=(id,v)=>run(()=>fs.setDoc(ref(id),v,{merge:true}),'اتحفظ ✓');
+ const node=(box,tag,txt)=>{const e=document.createElement(tag);e.textContent=txt||'';$(box).append(e);return e};
+ const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ const colors=['#e8b84b','#8a9a5b','#d9cfae','#c98a6b','#7d5a55'];
+ const pages={
+  'رف الكتب':['books',async()=>{const d=await read('books');$('#books').textContent='';for(let i=1;i<=12;i++){const b=node('#books','button');const set=()=>{b.textContent=d['b'+i]||i;b.classList.toggle('done',!!d['b'+i])};set();b.onclick=()=>{const t=prompt('اسم الكتاب',d['b'+i]||'');if(t===null)return;d['b'+i]=t.trim();set();put('books',{['b'+i]:d['b'+i]})}}}],
+  'أهداف الشهور':['goals',async()=>{const d=await read('goals');$('#hex').textContent=$('#goalList').textContent='';months.forEach((m,i)=>{const h=node('#hex','button',m);h.classList.toggle('done',!!d['d'+i]);h.onclick=()=>{d['d'+i]=!d['d'+i];h.classList.toggle('done',d['d'+i]);put('goals',{['d'+i]:d['d'+i]})};const t=node('#goalList','input');t.placeholder='هدف '+m;t.value=d['t'+i]||'';t.onchange=()=>put('goals',{['t'+i]:t.value})})}],
+  'البكسلز':['pixels',async()=>{const all={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>all[x.id]=x.data());$('#px').textContent=$('#key').textContent='';moods.forEach((m,i)=>node('#key','span','● '+m).style.color=colors[i]);node('#px','span');for(let m=1;m<=12;m++)node('#px','span',m);for(let d=1;d<=31;d++){node('#px','span',d);for(let m=1;m<=12;m++){const c=node('#px','i');if(d>new Date(2027,m,0).getDate())c.style.visibility='hidden';const v=all['day_2027-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')];if(v&&v.mood)c.style.background=colors[v.mood-1]}}}]};
+ openPage=n=>{const g=pages[n];if(!g)return soon(n);show(g[0]);run(g[1])};
+ au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
+  const id=today();day=fs.doc(db,'users',uid,'data',id);
+  write=v=>run(()=>fs.setDoc(day,v,{merge:true}),'اتحفظ ✓');
+  document.onvisibilitychange=()=>{if(!document.hidden&&id!==today())location.reload()};
+  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';data=s;paint();box.disabled=false;$('#save').disabled=false});});
+}
+start().catch(()=>msg('ما قدرت أحمّل، تأكدي من النت'));
+</script></body></html>
