@@ -36,7 +36,7 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 .done{background:var(--olive)!important;color:#fff!important}
 #fixed .card{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin:0 0 14px}
 .card h3{font:700 20px 'Aref Ruqaa',serif;color:var(--clay);margin:0 0 6px;text-align:center}
-.pl{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;justify-items:center;border-top:1px dashed var(--sand);padding:3px 0}.pl b{justify-self:start}
+.pl{display:grid;grid-template-columns:1fr 56px 56px 56px;align-items:center;justify-items:center;border-top:1px dashed var(--sand);padding:3px 0}.pl b{justify-self:start}
 #fixed .pl button{width:34px;height:34px;padding:0;border-radius:50%;background:#fffdf6;border:2px solid var(--olive);color:transparent}
 #fixed .pl button.on{background:var(--olive);color:#fff}
 .hab,.sleep{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.hab h3,.card.sleep h3,.card.mood h3{grid-column:1/-1}
@@ -46,6 +46,9 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 #fixed .mood button{background:none;color:var(--ink);font-size:28px;padding:4px 0;margin:0;border:2px solid transparent}
 #fixed .mood button small{display:block;font-size:11px}
 #fixed .mood button.on{background:#f0d5c3;border-color:var(--clay)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.chips button{width:auto;margin:0;padding:5px 10px;font-size:14px;background:var(--sand);color:var(--ink)}.chips button.on{background:var(--olive);color:#fff}
+.chips i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-inline-end:5px;border:1px solid #fff}
+.px button{height:26px;margin:0;padding:0;border:1px solid #c59a7e;border-radius:3px;min-width:0}.px{line-height:26px}
 </style></head><body>
 <p id="msg" role="status">جاري التحميل…</p>
 <div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
@@ -65,7 +68,7 @@ section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18p
 <div data-p="progress" hidden><h2>تقدمي</h2><p>هنا حتظهر المنحنيات.</p></div>
 <div data-p="books" hidden><h2>رف الكتب</h2><p>أضغطي كتاب لمن تخلصيهو وأكتبي اسمو.</p><div class="shelves" id="books"></div></div>
 <div data-p="goals" hidden><h2>هدف كل شهر</h2><p>أكتبي الهدف تحت، ولو حققتيهو أضغطي السداسي.</p><div class="hex" id="hex"></div><div id="goalList"></div></div>
-<div data-p="pixels" hidden><h2>Mood Pixels 2027</h2><p>بيتلون براهو من مزاجك كل يوم.</p><div id="key" class="row"></div><div class="px" id="px"></div></div>
+<div data-p="pixels" hidden><h2>بكسلز 2027</h2><p>١. أختاري شنو بتلوني. ٢. أختاري اللون. ٣. أضغطي المربع.</p><div id="what" class="chips"></div><div id="key" class="chips"></div><div class="px" id="px"></div></div>
 <div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
 <section class="part"><h2>الإعدادات</h2><button id="backup">نسخة احتياطية</button><button id="out" class="soft">تسجيل خروج</button></section></div>
 </main><nav></nav></div>
@@ -85,8 +88,8 @@ const row=(label)=>{const r=el('div');r.className='row';if(label)r.append(el('b'
 function btn(r,text,key,val){const b=el('button',text);b.type='button';b.dataset.k=key;b.dataset.v=val;b.onclick=()=>{data[key]=data[key]===val?0:val;paint();write({[key]:data[key]})};r.append(b)}
 const card=(t,c)=>{const d=el('div');d.className='card '+c;d.append(el('h3',t));box.append(d);return d};
 const line=(c,label)=>{const r=el('div');r.className='pl';r.append(el('b',label));c.append(r);return r};
-let c=card('صلواتي','pray'), r=line(c,'');r.append(el('small','في وقتها'),el('small','متأخرة'));
-for(const [k,n] of Object.entries(pr)){r=line(c,n);btn(r,'✓',k,1);btn(r,'✓',k,2);[...r.querySelectorAll('button')].forEach((x,i)=>x.setAttribute('aria-label',n+(i?' متأخرة':' في وقتها')))}
+let c=card('صلواتي','pray'), r=line(c,'');r.append(el('small','في وقتها'),el('small','متأخرة'),el('small','قضيتها'));
+for(const [k,n] of Object.entries(pr)){r=line(c,n);btn(r,'✓',k,1);btn(r,'✓',k,2);btn(r,'✓',k,3);[...r.querySelectorAll('button')].forEach((x,i)=>x.setAttribute('aria-label',n+' '+['في وقتها','متأخرة','قضيتها'][i]))}
 c=card('عاداتي','hab');const ic={am:'🌤️',pm:'🌙',quran:'📖',water:'💧'};for(const [k,n] of Object.entries(checks))btn(c,ic[k]+' '+n,k,1);
 c=card('نومي','sleep');for(const [k,n] of [['slept','نمت'],['woke','صحيت']]){const l=el('label',n),i=el('input');i.type='time';i.id=k;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};l.append(i);c.append(l)}
 c=card('مزاجي اليوم','mood');const face=['😄','🙂','😒','😮‍💨','😞'];moods.forEach((m,i)=>{btn(c,face[i],'mood',i+1);c.lastChild.append(el('small',m))});
@@ -117,7 +120,19 @@ async function start(){
  const pages={
   'رف الكتب':['books',async()=>{const d=await read('books');$('#books').textContent='';for(let i=1;i<=12;i++){const b=node('#books','button');const set=()=>{b.textContent=d['b'+i]||i;b.classList.toggle('done',!!d['b'+i])};set();b.onclick=()=>{const t=prompt('اسم الكتاب',d['b'+i]||'');if(t===null)return;d['b'+i]=t.trim();set();put('books',{['b'+i]:d['b'+i]})}}}],
   'أهداف الشهور':['goals',async()=>{const d=await read('goals');$('#hex').textContent=$('#goalList').textContent='';months.forEach((m,i)=>{const h=node('#hex','button',m);h.classList.toggle('done',!!d['d'+i]);h.onclick=()=>{d['d'+i]=!d['d'+i];h.classList.toggle('done',d['d'+i]);put('goals',{['d'+i]:d['d'+i]})};const t=node('#goalList','input');t.placeholder='هدف '+m;t.value=d['t'+i]||'';t.onchange=()=>put('goals',{['t'+i]:t.value})})}],
-  'البكسلز':['pixels',async()=>{const all={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>all[x.id]=x.data());$('#px').textContent=$('#key').textContent='';moods.forEach((m,i)=>node('#key','span','● '+m).style.color=colors[i]);node('#px','span');for(let m=1;m<=12;m++)node('#px','span',m);for(let d=1;d<=31;d++){node('#px','span',d);for(let m=1;m<=12;m++){const c=node('#px','i');if(d>new Date(2027,m,0).getDate())c.style.visibility='hidden';const v=all['day_2027-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')];if(v&&v.mood)c.style.background=colors[v.mood-1]}}}]};
+  'البكسلز':['pixels',async()=>{const all={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>all[x.id]=x.data());
+  const list={...pr,...checks,mood:'المزاج'};let cur='fajr',brush=1;
+  const opts=()=>cur in pr?[['في وقتها','#8a9a5b'],['متأخرة','#e8b84b'],['قضيتها','#c98a6b']]:cur==='mood'?moods.map((m,i)=>[m,colors[i]]):[['عملتها','#8a9a5b']];
+  const chip=(box,txt,on,fn)=>{const x=node(box,'button',txt);x.type='button';x.classList.toggle('on',on);x.onclick=fn;return x};
+  const draw=()=>{$('#what').textContent=$('#key').textContent=$('#px').textContent='';const o=opts();
+   for(const [k,n] of Object.entries(list))chip('#what',n,k===cur,()=>{cur=k;brush=1;draw()});
+   [...o,['مسح','#fffdf6']].forEach(([n,col],i)=>{const v=i<o.length?i+1:0;const x=chip('#key','',v===brush,()=>{brush=v;draw()});const d=document.createElement('i');d.style.background=col;x.append(d,n)});
+   node('#px','span');months.forEach((m,i)=>node('#px','span',i+1));
+   for(let d=1;d<=31;d++){node('#px','span',d);for(let m=1;m<=12;m++){if(d>new Date(2027,m,0).getDate()){node('#px','span');continue}
+    const id='day_2027-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), c=node('#px','button');c.type='button';c.setAttribute('aria-label',d+' '+months[m-1]);
+    const fill=()=>{const v=(all[id]||{})[cur];c.style.background=v&&o[v-1]?o[v-1][1]:'#fffdf6'};fill();
+    c.onclick=()=>{(all[id]=all[id]||{})[cur]=brush;fill();if(id===day.id){data[cur]=brush;paint()}put(id,{[cur]:brush})}}}};
+  draw()}]};
  openPage=n=>{const g=pages[n];if(!g)return soon(n);show(g[0]);run(g[1])};
  au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
   const id=today();day=fs.doc(db,'users',uid,'data',id);
