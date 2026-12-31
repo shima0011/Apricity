@@ -17,22 +17,24 @@ nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--sand);p
 nav button{background:none;color:var(--ink);margin:0;font-size:14px;padding:10px 2px}
 nav button.on{background:var(--olive);color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#msg{color:var(--clay);text-align:center;padding:0 12px}
+#msg{position:fixed;top:8px;inset-inline:16px;z-index:5;margin:0;text-align:center;background:#fffaf0;color:var(--clay);border-radius:14px;padding:6px}#msg:empty{display:none}
+#fixed{border:0;padding:0;margin:0;min-width:0}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row b{flex:1;min-width:64px}
+#fixed button{width:auto;flex:1;background:var(--sand);color:var(--ink);padding:9px 8px}#fixed button.on{background:var(--olive);color:#fff}
 </style></head><body>
 <p id="msg" role="status">جاري التحميل…</p>
 <div id="auth" hidden><h1>Apricity</h1><p>دفترك لسنة 2027</p>
 <input id="email" type="email" placeholder="الإيميل" dir="ltr">
 <input id="pass" type="password" placeholder="كلمة السر (6 خانات أو أكتر)" dir="ltr">
 <button id="in">دخول</button><button id="up" class="soft">حساب جديد</button><button id="reset" class="soft">نسيت كلمة السر</button></div>
-<div id="app" hidden><main>
+<div id="app" hidden><template id="tpl"><fieldset id="fixed" disabled></fieldset></template><main>
 <div data-p="home">
 <div class="board"><h2>الفيجن بورد</h2><p>هنا حتكون صورك وكلماتك</p></div>
 <section class="part"><h2 id="date"></h2></section>
-<section class="part"><h2>ثوابت الليلة</h2><p>جاية في الخطوة التالية</p></section>
+<section class="part"><h2>ثوابت الليلة</h2><div id="slotHome"></div></section>
 <section class="part"><h2>خطتي الحالية</h2><p>لسه ما في خطة</p></section>
 <section class="part"><h2>الأسبوع ده</h2><p>المنحنى حيظهر لما تبدي تعلّمي</p></section>
 <section class="part"><h2>الأقسام</h2><div class="grid" id="tiles"></div></section></div>
-<div data-p="day" hidden><h2>يومي</h2><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>حاجة ممتنة ليها</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
+<div data-p="day" hidden><h2>يومي</h2><div id="slotDay"></div><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>حاجة ممتنة ليها</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
 <div data-p="plans" hidden><h2>خططي</h2><p>هنا حتنزلي خططك.</p></div>
 <div data-p="progress" hidden><h2>تقدمي</h2><p>هنا حتظهر المنحنيات.</p></div>
 <div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
@@ -43,8 +45,21 @@ import {firebaseConfig} from "./config.js";
 const $=s=>document.querySelector(s), msg=t=>$('#msg').textContent=t, V="https://www.gstatic.com/firebasejs/12.0.0/";
 const names=['الفيجن بورد','رسالة أهدافي','رسالة آخر السنة','أولوياتي','رف الكتب','رف الأبواب','البكسلز','أهداف الشهور','أول مرة','الشهور','المذاكرة','العناية','رمضان','مراجعة السنة'];
 for(const box of ['#tiles','#all'])for(const n of names){const b=document.createElement('button');b.className='soft';b.textContent=n;b.onclick=()=>msg(n+': لسه ما بنيناه');$(box).append(b)}
+const box=$('#tpl').content.firstElementChild;$('#slotHome').append(box);
+const pr={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+const checks={am:'أذكار الصباح',pm:'أذكار المساء',quran:'صفحة قرآن',water:'شربت موية'};
+const moods=['حلو شديد','عادي','زهجانة','تعبانة','كعب'];
+let data={}, write=()=>{};
+const el=(t,txt)=>{const e=document.createElement(t);if(txt)e.textContent=txt;return e};
+const row=(label)=>{const r=el('div');r.className='row';if(label)r.append(el('b',label));box.append(r);return r};
+function btn(r,text,key,val){const b=el('button',text);b.type='button';b.dataset.k=key;b.dataset.v=val;b.onclick=()=>{data[key]=data[key]===val?0:val;paint();write({[key]:data[key]})};r.append(b)}
+for(const [k,n] of Object.entries(pr)){const r=row(n);btn(r,'في وقتها',k,1);btn(r,'متأخرة',k,2)}
+let r=row();for(const [k,n] of Object.entries(checks))btn(r,n,k,1);
+for(const [k,n] of [['slept','نمت الساعة'],['woke','صحيت الساعة']]){const r=row(n),i=el('input');i.type='time';i.id=k;i.style.flex=2;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};r.append(i)}
+box.append(el('p','مزاجي اليوم'));r=row();moods.forEach((m,i)=>btn(r,m,'mood',i+1));
+function paint(){box.querySelectorAll('button').forEach(b=>{const on=data[b.dataset.k]==b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});for(const k of ['slept','woke'])box.querySelector('#'+k).value=data[k]||''}
 const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
-function show(p){document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0)}
+function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0)}
 for(const [k,v] of Object.entries(tabs)){const b=document.createElement('button');b.id='t-'+k;b.textContent=v;b.onclick=()=>show(k);$('nav').append(b)}
 $('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const today=()=>{const d=new Date();return 'day_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -62,8 +77,10 @@ async function start(){
  $('#save').onclick=()=>run(()=>fs.setDoc(day,{line:$('#line').value,thanks:$('#thanks').value},{merge:true}),'اتحفظ في السحابة');
  $('#backup').onclick=()=>run(async()=>{const s=await fs.getDocs(fs.collection(db,'users',uid,'data'));const o={};s.forEach(d=>o[d.id]=d.data());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='apricity-backup.json';a.click()},'نزلت النسخة');
  au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
-  day=fs.doc(db,'users',uid,'data',today());
-  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';$('#save').disabled=false});});
+  const id=today();day=fs.doc(db,'users',uid,'data',id);
+  write=v=>run(()=>fs.setDoc(day,v,{merge:true}),'اتحفظ ✓');
+  document.onvisibilitychange=()=>{if(!document.hidden&&id!==today())location.reload()};
+  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';data=s;paint();box.disabled=false;$('#save').disabled=false});});
 }
 start().catch(()=>msg('ما قدرت أحمّل، تأكدي من النت'));
 </script></body></html>
