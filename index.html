@@ -1,231 +1,177 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Apricity</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apricity 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--olive:#5f6b45;--clay:#9c6247;--sand:#e6d8bd;--bg:#f4ecdd;--ink:#3b3427}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,sans-serif}
-h1,h2{font-family:'Aref Ruqaa',serif;color:var(--olive);margin:0 0 10px}
-main,#auth{max-width:520px;margin:auto;padding:18px 18px 100px}
-input,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:14px;border:1px solid var(--sand);background:#fffaf0;color:var(--ink)}
+:root{--olive:#565c38;--brick:#b5684a;--beige:#e6d3bb;--cream:#f8f0e4;--brown:#5e422e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream) repeating-linear-gradient(0deg,transparent 0 27px,#5e422e0d 27px 28px);color:var(--brown);font:16px/1.7 Tajawal,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 16px 90px}
+h1,h2{font-family:'Aref Ruqaa',serif;text-align:center;margin:8px 0}
+h1{font-size:2.6rem}
+input,textarea,button{font:inherit;color:inherit;width:100%;border:1px solid var(--beige);border-radius:8px;padding:10px;margin:5px 0;background:#fffaf3}
 button{background:var(--olive);color:#fff;border:0;cursor:pointer}
-button.soft{background:var(--sand);color:var(--ink)}
-.board{min-height:calc(100svh - 120px);display:grid;place-content:center;text-align:center;border-radius:200px 200px 24px 24px;background:var(--clay);color:#fff8ec;padding:30px}
-.board h2{color:inherit}
-section.part{margin-top:28px;border-top:1px solid var(--sand);padding-top:16px}
-nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--sand);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-nav button{background:none;color:var(--ink);margin:0;font-size:14px;padding:10px 2px}
-nav button.on{background:var(--olive);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#msg{position:fixed;top:8px;inset-inline:16px;z-index:5;margin:0;text-align:center;background:#fffaf0;color:var(--clay);border-radius:14px;padding:6px}#msg:empty{display:none}
-#fixed{border:0;padding:0;margin:0;min-width:0}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row b{flex:1;min-width:64px}
-#fixed button{width:auto;flex:1;background:var(--sand);color:var(--ink);padding:9px 8px}#fixed button.on{background:var(--olive);color:#fff}
-body{background:#fbf6ea radial-gradient(#d8cbae 1px,transparent 1.3px) 0 0/18px 18px}
-h1,h2{width:fit-content;background:linear-gradient(transparent 58%,#e9c9ac 58% 85%,transparent 85%);padding:0 10px}
-section.part{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 18px 6px 18px;padding:14px}
-.board{border:2px dashed #fff8ec;outline:8px solid var(--clay);margin:8px}
-#tiles,#all{grid-template-columns:repeat(3,1fr)}
-#tiles button,#all button{border-radius:60px 60px 10px 10px;min-height:105px;font-size:15px;padding:6px;margin:0;border-bottom:6px double #9c6247}
-.grid button:nth-child(3n){background:#dde0c4}.grid button:nth-child(3n+1){background:#f0d5c3}
-.shelves{display:grid;grid-template-columns:repeat(3,1fr);column-gap:0}
-.shelves button{height:110px;margin:14px 10px 0;width:auto;background:#fffdf6;color:var(--ink);border:2px solid var(--olive);border-radius:4px;box-shadow:0 8px 0 -1px var(--clay);font-size:14px;overflow:hidden}
-.hex{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.hex button{aspect-ratio:1/1.1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--sand);color:var(--ink);padding:0;margin:0}
-.px{display:grid;grid-template-columns:22px repeat(12,1fr);gap:2px;font-size:11px;text-align:center;line-height:14px}
-.px i{height:14px;border:1px solid #c59a7e;border-radius:2px}
-.done{background:var(--olive)!important;color:#fff!important}
-#fixed .card{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin:0 0 14px}
-.card h3{font:700 20px 'Aref Ruqaa',serif;color:var(--clay);margin:0 0 6px;text-align:center}
-.pl{display:grid;grid-template-columns:1fr 56px 56px 56px;align-items:center;justify-items:center;border-top:1px dashed var(--sand);padding:3px 0}.pl b{justify-self:start}
-#fixed .pl button{width:34px;height:34px;padding:0;border-radius:50%;background:#fffdf6;border:2px solid var(--olive);color:transparent}
-#fixed .pl button.on{background:var(--olive);color:#fff}
-.hab,.sleep{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.hab h3,.card.sleep h3,.card.mood h3{grid-column:1/-1}
-#fixed .hab button{margin:0;font-size:15px}
-.sleep label{text-align:center;min-width:0}.sleep input{padding:8px 4px}
-.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-#fixed .mood button{background:none;color:var(--ink);font-size:28px;padding:4px 0;margin:0;border:2px solid transparent}
-#fixed .mood button small{display:block;font-size:11px}
-#fixed .mood button.on{background:#f0d5c3;border-color:var(--clay)}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.chips button{width:auto;margin:0;padding:5px 10px;font-size:14px;background:var(--sand);color:var(--ink)}.chips button.on{background:var(--olive);color:#fff}
-.chips i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-inline-end:5px;border:1px solid #fff}
-.px button{height:26px;margin:0;padding:0;border:1px solid #c59a7e;border-radius:3px;min-width:0}.px{line-height:26px}
-.plan{background:#fffdf6;border:1.5px solid #c59a7e;border-radius:6px 20px 6px 20px;padding:12px;margin-bottom:14px}
-.li{display:flex;gap:6px;align-items:center;border-top:1px dashed var(--sand)}.li span{flex:1}.li button{width:auto;padding:4px 10px;font-size:14px}
-.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}.cells.seven{grid-template-columns:repeat(7,1fr)}.cells button{margin:0;padding:6px 0;background:var(--sand);color:var(--ink)}
-select{font:inherit;width:100%;padding:10px;border-radius:14px}
-/*book*/
-:root{--olive:#6f9a7a;--clay:#c56b7e;--sand:#fbe3d6;--bg:#f3c9cf;--ink:#4a3848}
-body{background:#e9b7c0}
-main,#auth{background:#fffaf3 radial-gradient(#ecd9c6 1px,transparent 1.3px) 0 0/18px 18px;margin-block:10px;margin-inline:auto;width:calc(100% - 16px);border-radius:22px;border-inline-start:14px double #c56b7e;box-shadow:-5px 5px 0 #fff3,0 4px 14px #6b3a4a55}
-main{margin-bottom:90px}
-h1,h2{background:linear-gradient(transparent 55%,#ffe08a 55% 88%,transparent 88%)}
-h2::before{content:'🌸 '}
-section.part,.plan,#fixed .card{position:relative;border:2px solid #e8a7b5;border-radius:18px;box-shadow:4px 4px 0 #f6d5dc;margin-bottom:18px}
-section.part::after,.plan::after,#fixed .card::after{content:'';position:absolute;top:-9px;left:30px;width:70px;height:18px;background:#b9d8c2cc;transform:rotate(-5deg)}
-.card.hab,.plan:nth-child(even){background:#f3f0ff}.card.sleep{background:#eaf4ff}.card.mood{background:#fff6d9}
-nav{background:#fff0f2;border-top:2px dashed #e8a7b5}
-#tiles button:nth-child(5n+1),#all button:nth-child(5n+1){background:#ffd9de}#tiles button:nth-child(5n+2),#all button:nth-child(5n+2){background:#d9efdc}#tiles button:nth-child(5n+3),#all button:nth-child(5n+3){background:#e6defa}#tiles button:nth-child(5n+4),#all button:nth-child(5n+4){background:#ffedb3}#tiles button:nth-child(5n),#all button:nth-child(5n){background:#d5ebfa}
-</style></head><body>
-<p id="msg" role="status">جارٍ التحميل…</p>
-<div id="auth" hidden><h1>Apricity</h1><p>دفتركِ لعام ٢٠٢٧</p>
-<input id="email" type="email" placeholder="البريد الإلكتروني" dir="ltr">
-<input id="pass" type="password" placeholder="كلمة المرور (٦ خانات على الأقل)" dir="ltr">
-<button id="in">تسجيل الدخول</button><button id="up" class="soft">إنشاء حساب</button><button id="reset" class="soft">نسيتُ كلمة المرور</button></div>
-<div id="app" hidden><template id="tpl"><fieldset id="fixed" disabled></fieldset></template><main>
-<div data-p="home">
-<div class="board"><h2>الفيجن بورد</h2><p>ستظهر هنا صوركِ وكلماتكِ قريباً</p></div>
-<section class="part"><h2 id="date"></h2></section>
-<section class="part"><h2>عباداتي وعاداتي اليومية</h2><div id="slotHome"></div></section>
-<section class="part"><h2>خطتي الحالية</h2><div id="planHome"></div></section>
-<section class="part"><h2>هذا الأسبوع</h2><div id="weekHome"></div></section>
-<section class="part"><h2>الأقسام</h2><div class="grid" id="tiles"></div></section></div>
-<div data-p="day" hidden><h2>يومي</h2><div id="slotDay"></div><p>سطر عن اليوم</p><textarea id="line" rows="2"></textarea><p>شيء تشعرين بالامتنان له</p><input id="thanks"><button id="save" disabled>حفظ</button></div>
-<div data-p="plans" hidden><h2>خططي</h2><div id="plans"></div></div>
-<div data-p="progress" hidden><h2>تقدمي</h2><div id="prog"></div></div>
-<div data-p="books" hidden><h2>رف الكتب</h2><p>اضغطي على الكتاب عند إتمامه واكتبي عنوانه.</p><div class="shelves" id="books"></div></div>
-<div data-p="goals" hidden><h2>هدف كل شهر</h2><p>اكتبي الهدف في الأسفل، وعند تحقيقه اضغطي على الشكل السداسي.</p><div class="hex" id="hex"></div><div id="goalList"></div></div>
-<div data-p="pixels" hidden><h2>بكسلز 2027</h2><p>١. اختاري المتتبع. ٢. اختاري اللون. ٣. اضغطي على المربع.</p><div id="what" class="chips"></div><div id="key" class="chips"></div><div class="px" id="px"></div></div>
-<div data-p="gen" hidden><div id="gen"></div></div>
-<div data-p="more" hidden><h2>الأقسام</h2><div class="grid" id="all"></div>
-<section class="part"><h2>الإعدادات</h2><button id="backup">نسخة احتياطية</button><button id="out" class="soft">تسجيل خروج</button></section></div>
-</main><nav></nav></div>
+button.soft{background:var(--beige);color:var(--brown)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.polaroid{background:#fffdf8;padding:8px;box-shadow:0 3px 10px #5e422e33;transform:rotate(-1.5deg)}
+.polaroid:nth-child(even){transform:rotate(1.5deg)}
+.photo{display:grid;place-items:center;aspect-ratio:1;background:var(--beige) center/cover;cursor:pointer;font-size:.85rem}
+.polaroid b{display:block;text-align:center;direction:ltr;font-size:.85rem}
+.polaroid textarea{font-size:.85rem;resize:vertical}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;gap:6px;padding:6px;background:#fffaf3}
+dialog{border:0;border-radius:12px;background:var(--cream);color:var(--brown);width:85%;max-width:360px}
+#status{text-align:center;min-height:1.7em;color:var(--brick)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <h1>Apricity 2027</h1>
+ <p id="status" role="status">جاري التحميل…</p>
+
+ <section id="login" hidden>
+  <input id="email" type="email" placeholder="الإيميل" autocomplete="email" dir="ltr">
+  <input id="pass" type="password" placeholder="كلمة السر (6 خانات على الأقل)" autocomplete="current-password" dir="ltr">
+  <button id="signIn">دخول</button>
+  <button id="signUp" class="soft">إنشاء حساب جديد</button>
+  <button id="reset" class="soft">نسيت كلمة السر</button>
+ </section>
+
+ <section id="home" hidden>
+  <h2>لوحة أحلامي</h2>
+  <div class="board" id="board"></div>
+  <h2>رسالة لنفسي</h2>
+  <textarea id="message" rows="4" placeholder="اكتبي رسالتك هنا"></textarea>
+  <h2 id="quote"></h2>
+ </section>
+</main>
+
+<nav id="nav" hidden>
+ <button id="openIndex">الفهرس</button>
+ <button id="backup" class="soft">نسخة احتياطية</button>
+ <button id="logout" class="soft">خروج</button>
+</nav>
+
+<dialog id="index">
+ <h2>الفهرس</h2>
+ <p>١. الرئيسية</p>
+ <p>قريباً: صفحة اليوم، خططي، التقدم، يومياتي الشهرية، متتبعات السنة، ركن رمضان، ذكرياتي، استوديو الملصقات</p>
+ <form method="dialog"><button>إغلاق</button></form>
+</dialog>
+
 <script type="module">
-import {firebaseConfig} from "./config.js";
-const $=s=>document.querySelector(s), msg=t=>$('#msg').textContent=t, V="https://www.gstatic.com/firebasejs/12.0.0/";
-let progDraw=()=>{};
-let plansDraw=()=>{};
-let openPage=n=>msg(n+': ستتوفر قريباً');
-const names=['الفيجن بورد','رسالة أهدافي','رسالة آخر السنة','أولوياتي','رف الكتب','رف الأبواب','البكسلز','أهداف الشهور','أول مرة','الشهور','المذاكرة','العناية','رمضان','مراجعة السنة'];
-for(const box of ['#tiles','#all'])for(const n of names){const b=document.createElement('button');b.className='soft';b.textContent=n;b.onclick=()=>openPage(n);$(box).append(b)}
-const box=$('#tpl').content.firstElementChild;$('#slotHome').append(box);
-const pr={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
-const checks={am:'أذكار الصباح',pm:'أذكار المساء',quran:'صفحة قرآن',water:'شرب الماء'};
-const moods=['رائع','عادي','متضايقة','متعبة','سيئ'];
-let data={}, write=()=>{};
-const el=(t,txt)=>{const e=document.createElement(t);if(txt)e.textContent=txt;return e};
-const row=(label)=>{const r=el('div');r.className='row';if(label)r.append(el('b',label));box.append(r);return r};
-function btn(r,text,key,val){const b=el('button',text);b.type='button';b.dataset.k=key;b.dataset.v=val;b.onclick=()=>{data[key]=data[key]===val?0:val;paint();write({[key]:data[key]})};r.append(b)}
-const card=(t,c)=>{const d=el('div');d.className='card '+c;d.append(el('h3',t));box.append(d);return d};
-const line=(c,label)=>{const r=el('div');r.className='pl';r.append(el('b',label));c.append(r);return r};
-let c=card('صلواتي','pray'), r=line(c,'');r.append(el('small','في وقتها'),el('small','متأخرة'),el('small','قضيتها'));
-for(const [k,n] of Object.entries(pr)){r=line(c,n);btn(r,'✓',k,1);btn(r,'✓',k,2);btn(r,'✓',k,3);[...r.querySelectorAll('button')].forEach((x,i)=>x.setAttribute('aria-label',n+' '+['في وقتها','متأخرة','قضيتها'][i]))}
-c=card('عاداتي','hab');const ic={am:'🌤️',pm:'🌙',quran:'📖',water:'💧'};for(const [k,n] of Object.entries(checks))btn(c,ic[k]+' '+n,k,1);
-c=card('نومي','sleep');for(const [k,n] of [['slept','نمت'],['woke','صحيت']]){const l=el('label',n),i=el('input');i.type='time';i.id=k;i.onchange=()=>{data[k]=i.value;write({[k]:i.value})};l.append(i);c.append(l)}
-c=card('مزاجي اليوم','mood');const face=['😄','🙂','😒','😮‍💨','😞'];moods.forEach((m,i)=>{btn(c,face[i],'mood',i+1);c.lastChild.append(el('small',m))});
-function paint(){box.querySelectorAll('button').forEach(b=>{const on=data[b.dataset.k]==b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});for(const k of ['slept','woke'])box.querySelector('#'+k).value=data[k]||''}
-const tabs={home:'الرئيسية',day:'يومي',plans:'خططي',progress:'تقدمي',more:'المزيد'};
-function show(p){if(p==='home')$('#slotHome').append(box);if(p==='day')$('#slotDay').append(box);document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t-'+p));msg('');scrollTo(0,0);if(p==='plans'||p==='home')plansDraw();if(p==='progress'||p==='home')progDraw()}
-for(const [k,v] of Object.entries(tabs)){const b=document.createElement('button');b.id='t-'+k;b.textContent=v;b.onclick=()=>show(k);$('nav').append(b)}
-$('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const today=()=>{const d=new Date();return 'day_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-async function start(){
- if(firebaseConfig.apiKey==='PASTE')return msg('لسه ما لصقتي إعدادات Firebase في ملف config.js');
- const [A,au,fs]=await Promise.all(['app','auth','firestore'].map(n=>import(V+'firebase-'+n+'.js')));
- const app=A.initializeApp(firebaseConfig), auth=au.getAuth(app), db=fs.getFirestore(app);
- let uid, day;
- const run=async(f,ok)=>{msg('لحظة من فضلك…');try{await f();msg(ok||'')}catch(e){msg('تعذّر التنفيذ، تحققي من البيانات والاتصال ('+(e.code||e.message)+')')}};
- const creds=()=>[$('#email').value.trim(),$('#pass').value];
- $('#in').onclick=()=>run(()=>au.signInWithEmailAndPassword(auth,...creds()));
- $('#up').onclick=()=>run(()=>au.createUserWithEmailAndPassword(auth,...creds()));
- $('#reset').onclick=()=>run(()=>au.sendPasswordResetEmail(auth,creds()[0]),'إذا كان البريد مسجلاً فستصلك رسالة');
- $('#out').onclick=()=>au.signOut(auth).then(()=>location.reload());
- $('#save').onclick=()=>run(()=>fs.setDoc(day,{line:$('#line').value,thanks:$('#thanks').value},{merge:true}),'تم الحفظ');
- $('#backup').onclick=()=>run(async()=>{const s=await fs.getDocs(fs.collection(db,'users',uid,'data'));const o={};s.forEach(d=>o[d.id]=d.data());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='apricity-backup.json';a.click()},'تم تنزيل النسخة');
- const soon=openPage, ref=id=>fs.doc(db,'users',uid,'data',id), read=async id=>(await fs.getDoc(ref(id))).data()||{};
- const put=(id,v)=>run(()=>fs.setDoc(ref(id),v,{merge:true}),'تم الحفظ ✓');
- const node=(box,tag,txt)=>{const e=document.createElement(tag);e.textContent=txt||'';$(box).append(e);return e};
- const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
- const colors=['#ff85b3','#8ed6a5','#ffb74d','#9d8ce0','#6b7a99'];
- const pages={
-  'رف الكتب':['books',async()=>{const d=await read('books');$('#books').textContent='';for(let i=1;i<=12;i++){const b=node('#books','button');const set=()=>{b.textContent=d['b'+i]||i;b.classList.toggle('done',!!d['b'+i])};set();b.onclick=()=>{const t=prompt('عنوان الكتاب',d['b'+i]||'');if(t===null)return;d['b'+i]=t.trim();set();put('books',{['b'+i]:d['b'+i]})}}}],
-  'أهداف الشهور':['goals',async()=>{const d=await read('goals');$('#hex').textContent=$('#goalList').textContent='';months.forEach((m,i)=>{const h=node('#hex','button',m);h.classList.toggle('done',!!d['d'+i]);h.onclick=()=>{d['d'+i]=!d['d'+i];h.classList.toggle('done',d['d'+i]);put('goals',{['d'+i]:d['d'+i]})};const t=node('#goalList','input');t.placeholder='هدف '+m;t.value=d['t'+i]||'';t.onchange=()=>put('goals',{['t'+i]:t.value})})}],
-  'البكسلز':['pixels',async()=>{const all={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>all[x.id]=x.data());
-  const list={...pr,...checks,mood:'المزاج'};let cur='fajr',brush=1;
-  const opts=()=>cur in pr?[['في وقتها','#6cc08b'],['متأخرة','#ffc94d'],['قضيتها','#ff8a65']]:cur==='mood'?moods.map((m,i)=>[m,colors[i]]):[['أنجزتُها','#6cc08b']];
-  const chip=(box,txt,on,fn)=>{const x=node(box,'button',txt);x.type='button';x.classList.toggle('on',on);x.onclick=fn;return x};
-  const draw=()=>{$('#what').textContent=$('#key').textContent=$('#px').textContent='';const o=opts();
-   for(const [k,n] of Object.entries(list))chip('#what',n,k===cur,()=>{cur=k;brush=1;draw()});
-   [...o,['مسح','#fffdf6']].forEach(([n,col],i)=>{const v=i<o.length?i+1:0;const x=chip('#key','',v===brush,()=>{brush=v;draw()});const d=document.createElement('i');d.style.background=col;x.append(d,n)});
-   node('#px','span');months.forEach((m,i)=>node('#px','span',i+1));
-   for(let d=1;d<=31;d++){node('#px','span',d);for(let m=1;m<=12;m++){if(d>new Date(2027,m,0).getDate()){node('#px','span');continue}
-    const id='day_2027-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), c=node('#px','button');c.type='button';c.setAttribute('aria-label',d+' '+months[m-1]);
-    const fill=()=>{const v=(all[id]||{})[cur];c.style.background=v&&o[v-1]?o[v-1][1]:'#fffdf6'};fill();
-    c.onclick=()=>{(all[id]=all[id]||{})[cur]=brush;fill();if(id===day.id){data[cur]=brush;paint()}put(id,{[cur]:brush})}}}};
-  draw()}]};
- openPage=n=>{const g=pages[n];if(!g)return soon(n);show(g[0]);run(g[1])};
- plansDraw=async()=>{if(!uid||!day)return;const all={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>all[x.id]=x.data());
-  const mk=(par,tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;if(tag==='button')e.type='button';par.append(e);return e};
-  const inp=(par,ph,type)=>{const i=mk(par,'input');i.placeholder=ph;i.type=type||'text';i.setAttribute('aria-label',ph);return i};
-  const save=async(id,v)=>{await put(id,v);plansDraw()};
-  const ids=Object.keys(all).filter(k=>k.startsWith('plan_')).sort(), open=ids.filter(k=>!all[k].closed);
-  const done=((all[day.id]||{}).done)||{}, wd=new Date().getDay(), dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  const today=(box,id)=>(all[id].items||[]).forEach((it,i)=>{if(!it.days.includes(wd))return;const k=id+'_'+i,b=mk(box,'button',it.t+(it.n>1?' × '+it.n:''),'soft'+(done[k]?' done':''));b.onclick=()=>{done[k]=!done[k];b.classList.toggle('done',done[k]);put(day.id,{done:{[k]:done[k]}})}});
-  const h=$('#planHome');h.textContent='';open.forEach(id=>{mk(h,'b',all[id].name);today(h,id)});if(!open.length)mk(h,'p','لا توجد خطة بعد، أضيفيها من «خططي»');
-  const box=$('#plans');box.textContent='';
-  const f=mk(box,'div','','plan');mk(f,'b','خطة جديدة');const nm=inp(f,'اسم الخطة'),ty=mk(f,'select');['دراسة','عناية','أخرى'].forEach(x=>mk(ty,'option',x));mk(f,'small','من');const from=inp(f,'من','date');mk(f,'small','إلى');const to=inp(f,'إلى','date');
-  mk(f,'button','أضيفي الخطة').onclick=()=>{if(nm.value.trim())save('plan_'+Date.now(),{name:nm.value.trim(),type:ty.value,from:from.value,to:to.value,items:[],products:[]})};
-  for(const id of [...open].reverse()){const P=all[id],c=mk(box,'div','','plan');mk(c,'h2',P.name);mk(c,'small',(P.from||'')+' ← '+(P.to||''));
-   mk(c,'p','مهام اليوم');today(c,id);
-   const items=P.items||[];items.forEach((it,i)=>{if(!it.days.length)return;const r=mk(c,'div','','li');mk(r,'span',it.t+' ('+it.days.map(d=>dn[d]).join('، ')+')');mk(r,'button','✕').onclick=()=>{if(confirm('هل تريدين حذف '+it.t+'؟'))save(id,{items:items.map((x,j)=>j===i?{...x,days:[]}:x)})}});
-   const t=inp(c,'ما المطلوب؟'),n=inp(c,'عدد المرات في اليوم','number'),ch=mk(c,'div','','chips'),days=new Set();
-   dn.forEach((d,i)=>{const b=mk(ch,'button',d);b.onclick=()=>{days.has(i)?days.delete(i):days.add(i);b.classList.toggle('on')}});
-   mk(c,'button','أضيفي للخطة').onclick=()=>{if(!t.value.trim()||!days.size)return msg('اكتبي المطلوب واختاري الأيام');save(id,{items:[...items,{t:t.value.trim(),n:+n.value||1,days:[...days]}]})};
-   mk(c,'p','منتجاتي');const pr2=P.products||[];pr2.forEach((x,i)=>{const r=mk(c,'div','','li');mk(r,'span',[x.n,x.price,x.date].filter(Boolean).join(' - '));mk(r,'button',x.ok===1?'نفعني ✓':x.ok===2?'لم ينفعني':'قيّمي').onclick=()=>save(id,{products:pr2.map((y,j)=>j===i?{...y,ok:((y.ok||0)+1)%3}:y)})});
-   const a=inp(c,'اسم المنتج'),b2=inp(c,'السعر (اختياري)'),d2=inp(c,'تاريخ الشراء','date');
-   mk(c,'button','أضيفي المنتج','soft').onclick=()=>{if(a.value.trim())save(id,{products:[...pr2,{n:a.value.trim(),price:b2.value,date:d2.value}]})};
-   mk(c,'button','إنهاء الخطة').onclick=()=>{const res=prompt('ما نتيجة هذه الخطة؟');if(res!==null)save(id,{closed:true,result:res})}}
-  for(const id of ids.filter(k=>all[k].closed).reverse()){const P=all[id],c=mk(box,'details','','plan');mk(c,'summary','✔ '+P.name);
-   const count=Object.values(all).reduce((s,d)=>s+Object.entries(d.done||{}).filter(([k,v])=>v&&k.startsWith(id+'_')).length,0);
-   mk(c,'p','من '+(P.from||'')+' إلى '+(P.to||''));mk(c,'p','مرات الإنجاز: '+count+'');mk(c,'p','النتيجة: '+(P.result||''));
-   (P.items||[]).filter(x=>x.days.length).forEach(x=>mk(c,'p','• '+x.t));(P.products||[]).forEach(x=>mk(c,'p','🧴 '+x.n+(x.ok===1?' (نفعني)':x.ok===2?' (لم ينفعني)':'')))}};
- const E=(par,tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;if(tag==='button')e.type='button';par.append(e);return e};
- const getAll=async()=>{const a={};(await fs.getDocs(fs.collection(db,'users',uid,'data'))).forEach(x=>a[x.id]=x.data());return a};
- const key=d=>'day_'+d.toLocaleDateString('en-CA'), pts=[0,1,.5,.25];
- function score(all,d,cat){const x=all[key(d)];if(!x)return null;let got=0,max=0;const add=(v,m=1)=>{got+=v;max+=m};
-  if(!cat||cat==='دين'){for(const k in pr)add(pts[x[k]||0]);for(const k of ['am','pm','quran'])add(x[k]?1:0)}
-  if(!cat||cat==='عناية')add(x.water?1:0);
-  for(const [id,P] of Object.entries(all))if(id.startsWith('plan_')&&(!cat||P.type===cat)){const s0=key(d).slice(4);if((P.from&&s0<P.from)||(P.to&&s0>P.to))continue;(P.items||[]).forEach((it,i)=>{if(it.days.includes(d.getDay()))add((x.done||{})[id+'_'+i]?1:0)})}
-  return max?got/max*100:null}
- const avg=a=>{a=a.filter(v=>v!==null);return a.length?a.reduce((x,y)=>x+y)/a.length:0};
- const span=(all,a,b,cat)=>{const r=[];for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))r.push(score(all,d,cat));return r};
- const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
- const chart=(box,vals,h=90)=>{const n=vals.length-1||1,pt=vals.map((v,i)=>(300-i*300/n-0)+','+(h-5-v*(h-10)/100)).join(' ');const w=E(box,'div');w.innerHTML=`<svg viewBox="-5 0 310 ${h}" width="100%"><polyline fill="none" stroke="#5f6b45" stroke-width="3" points="${pt}"/></svg>`;E(box,'small','آخر قيمة: '+Math.round(vals.at(-1))+'%')};
- let mode=7;
- progDraw=async()=>{if(!uid)return;const all=await getAll(),h=$('#weekHome');h.textContent='';chart(h,span(all,ago(6),ago(0)).map(v=>v||0),70);
-  const b=$('#prog');b.textContent='';const ch=E(b,'div','','chips');[['أسبوعي',7],['شهري',30],['سنوي',365]].forEach(([t,n])=>{const x=E(ch,'button',t,mode===n?'on':'');x.onclick=()=>{mode=n;progDraw()}});
-  const count=mode===365?3:8, series=cat=>Array.from({length:count},(_,i)=>{const o=(count-1-i)*mode;return avg(span(all,ago(o+mode-1),ago(o),cat))});
-  for(const [t,cat] of [['العمومي'],['ربنا والروتين','دين'],['جسمي واهتمامي','عناية'],['دراستي','دراسة']]){const c=E(b,'div','','plan');E(c,'b',t);chart(c,series(cat),cat?60:110)}
-  const t=new Date(),m=E(b,'div','','plan');E(m,'b','هذا الشهر والشهر الماضي');
-  for(const [n,off] of [['هذا الشهر',0],['الشهر الماضي',1]]){const a=new Date(t.getFullYear(),t.getMonth()-off,1,12),z=off?new Date(t.getFullYear(),t.getMonth(),0,12):ago(0),v=span(all,a,z),w=[];for(let i=0;i<v.length;i+=7)w.push(Math.round(avg(v.slice(i,i+7))));let run_=0,best=0;v.forEach(x=>{run_=x>=50?run_+1:0;best=Math.max(best,run_)});E(m,'p',`${n}: أحسن أسبوع ${Math.max(...w)}%، أضعف ${Math.min(...w)}%، أطول سلسلة ${best} يوم`)}};
- const area=(c,label,id,k,d,rows=2)=>{E(c,'p',label);const t=E(c,'textarea');t.rows=rows;t.value=d[k]||'';t.setAttribute('aria-label',label);t.onchange=()=>{d[k]=t.value;put(id,{[k]:t.value})}};
- const listing=(c,label,id,d,dated)=>{E(c,'b',label);const L=d.list||(d.list=[]),ul=E(c,'div'),i=E(c,'input');i.placeholder='اكتبي هنا';const when=dated?E(c,'input'):null;if(when)when.type='date';
-  const draw=()=>{ul.textContent='';L.forEach((x,n)=>{const r=E(ul,'div','','li');E(r,'span',x.t+(x.d?' - '+x.d:''));if(!dated)E(r,'button',x.ok?'✓':'○').onclick=()=>{x.ok=!x.ok;draw();put(id,{list:L})};E(r,'button','✕').onclick=()=>{if(confirm('هل تريدين الحذف؟')){L.splice(n,1);draw();put(id,{list:L})}}})};draw();
-  E(c,'button','أضيفي').onclick=()=>{if(!i.value.trim())return;L.push({t:i.value.trim(),d:when?when.value:''});i.value='';draw();put(id,{list:L})}};
- const cells=(c,n,id,d,k)=>{const g=E(c,'div','','cells');for(let i=1;i<=n;i++){const x=E(g,'button',String(i),d[k+i]?'done':'');x.onclick=()=>{d[k+i]=!d[k+i];x.classList.toggle('done');put(id,{[k+i]:d[k+i]})}}};
- const pri=[['rel','علاقتي بربنا والروتين',3],['body','جسمي واهتمامي بنفسي',2],['fam','أهلي وصحباتي',3],['study','دراستي',6]];
- const scores=(c,d)=>pri.forEach(([k,n,v])=>{E(c,'p',`${n} - البداية: ${v}/10`);const i=E(c,'input');i.type='number';i.min=0;i.max=10;i.placeholder='درجة آخر السنة';i.value=d[k]??'';i.onchange=()=>put('prio',{[k]:i.value})});
- const card=()=>E($('#gen'),'div','','plan');
- const G={
-  'أولوياتي':async()=>scores(card(),await read('prio')),
-  'رسالة أهدافي':async()=>area(card(),'رسالة لنفسي عن أهدافي','goalletter','t',await read('goalletter'),12),
-  'أول مرة':async()=>listing(card(),'أول مرة','first',await read('first'),true),
-  'رف الأبواب':async()=>listing(card(),'المواد والأبواب (اضغطي ○ عند إتمام الباب)','chapters',await read('chapters')),
-  'رسالة آخر السنة':async()=>{const c=card(),sr=fs.doc(db,'users',uid,'sealed','letter'),f=await read('flag');
-   if(new Date()>=new Date(2027,11,31)){const x=await fs.getDoc(sr);E(c,'p',x.data()?.t||'لا توجد رسالة');return}
-   if(f.sealed){E(c,'p','🔒 رسالتك مقفولة حتى ٣١ ديسمبر ٢٠٢٧');return}
-   const t=E(c,'textarea');t.rows=12;t.placeholder='اكتبي رسالة لنفسكِ';E(c,'button','أقفلي الرسالة').onclick=()=>{if(t.value.trim()&&confirm('لن تتمكني من تعديلها بعد القفل. هل أنتِ متأكدة؟'))run(async()=>{await fs.setDoc(sr,{t:t.value});await fs.setDoc(ref('flag'),{sealed:true});openPage('رسالة آخر السنة')})}},
-  'الشهور':async()=>{const sel=card(),i=E(sel,'input');i.type='month';i.value='2027-01';const body=E($('#gen'),'div');const load=async()=>{const v=i.value;if(!v)return;const id='month_'+v,d=await read(id);body.textContent='';const c=E(body,'div','','plan'),[y,m]=v.split('-').map(Number),g=E(c,'div','','cells seven');['ح','ن','ث','ر','خ','ج','س'].forEach(x=>E(g,'b',x));for(let n=0;n<new Date(y,m-1,1).getDay();n++)E(g,'span');for(let n=1;n<=new Date(y,m,0).getDate();n++)E(g,'span',String(n));
-     for(const [k,l] of [['goal','هدف الشهر'],['t1','أهم أولوية ١'],['t2','أهم أولوية ٢'],['t3','أهم أولوية ٣'],['happened','ماذا حدث؟'],['learned','ماذا تعلمتِ؟'],['best','أحلى لحظة']])area(c,l,id,k,d)};i.onchange=load;await load()},
-  'رمضان':async()=>{const d=await read('ramadan'),c=card(),start=d.start||'2027-02-08',left=Math.ceil((new Date(start+'T00:00')-new Date())/864e5);E(c,'h2',left>0?`متبقٍ على رمضان: ${left} يوماً`:'رمضان كريم');E(c,'small','بداية رمضان (تقريبية، يمكنكِ تعديلها)');const i=E(c,'input');i.type='date';i.value=start;i.onchange=async()=>{await put('ramadan',{start:i.value});openPage('رمضان')};
-   for(const [k,l] of [['fast','الصيام'],['salah','الصلوات'],['taraweeh','التراويح'],['q','قراءة القرآن'],['z','الأذكار'],['juz','ختمة القرآن (الأجزاء)']]){const b=card();E(b,'b',l);cells(b,30,'ramadan',d,k)}
-   const t=card();for(const [k,l] of [['goal','هدف رمضان في سطر'],['qadr','دعاء ليلة القدر'],['ten','العشر الأواخر وقيام الليل'],['eid','تجهيزات وذكريات العيد']])area(t,l,'ramadan',k,d);listing(card(),'دعواتي','duas',await read('duas'))},
-  'مراجعة السنة':async()=>{scores(card(),await read('prio'));const all=await getAll(),c=card();E(c,'b','السنة في أرقام');const days=Object.entries(all).filter(([k])=>k.startsWith('day_2027'));E(c,'p','الأيام المسجلة: '+days.length);E(c,'p','متوسط الالتزام: '+Math.round(avg(days.map(([k])=>score(all,new Date(k.slice(4)+'T12:00')))))+'%');E(c,'button','منحنى السنة').onclick=()=>{mode=365;show('progress')};E(c,'button','رسالتي المقفولة','soft').onclick=()=>openPage('رسالة آخر السنة')}};
- for(const [n,f] of Object.entries(G))pages[n]=['gen',async()=>{$('#gen').textContent='';E($('#gen'),'h2',n);await f()}];
- au.onAuthStateChanged(auth,async u=>{$('#auth').hidden=!!u;$('#app').hidden=!u;msg('');if(!u)return;uid=u.uid;show('home');
-  const id=today();day=fs.doc(db,'users',uid,'data',id);
-  write=v=>run(()=>fs.setDoc(day,v,{merge:true}),'تم الحفظ ✓');
-  document.onvisibilitychange=()=>{if(!document.hidden&&id!==today())location.reload()};
-  await run(async()=>{const s=(await fs.getDoc(day)).data()||{};$('#line').value=s.line||'';$('#thanks').value=s.thanks||'';data=s;paint();box.disabled=false;$('#save').disabled=false;plansDraw();progDraw()});});
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,collection,getDocsFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ⬇️ الصقي هنا إعدادات مشروعك من Firebase
+const firebaseConfig = {
+  apiKey: "PUT_HERE",
+  authDomain: "PUT_HERE",
+  projectId: "PUT_HERE",
+  storageBucket: "PUT_HERE",
+  appId: "PUT_HERE"
+};
+// ⬆️
+
+const $ = id => document.getElementById(id);
+const say = t => $("status").textContent = t;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+const pillars = {faith:"Faith & Routine",health:"Health & Glow Up",study:"Study & Career",family:"Family & Relationships"};
+const quotes = ["خطوة صغيرة كل يوم","ابدئي من حيث أنتِ","الهدوء طريقة للتقدم","أنتِ تكبرين حتى في الأيام البطيئة"];
+let user, data = {}, photos = {}, loaded = false, timer;
+
+// تصغير الصورة قبل حفظها
+async function shrink(f){
+  const img = await createImageBitmap(f);
+  const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = img.width * k; c.height = img.height * k;
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.7);
 }
-start().catch(()=>msg('تعذّر التحميل، تحققي من الاتصال'));
-</script></body></html>
+
+function save(){
+  if(!loaded) return;
+  const uid = user.uid, copy = structuredClone(data);
+  say("جاري الحفظ…");
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try { await setDoc(doc(db,"users",uid,"pages","home"), copy, {merge:true}); say("تم الحفظ ✓"); }
+    catch { say("ما اتحفظ. تأكدي من النت وعدّلي مرة تانية"); }
+  }, 800);
+}
+
+function draw(){
+  $("board").replaceChildren(...Object.entries(pillars).map(([key,name]) => {
+    const item = data[key] ||= {};
+    const card = document.createElement("div"); card.className = "polaroid";
+    const photo = document.createElement("label"); photo.className = "photo";
+    const show = () => { if(photos[key]){ photo.style.backgroundImage = `url("${photos[key]}")`; photo.firstChild.textContent = ""; } };
+    const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+    photo.append("أضيفي صورة", file); show();
+    file.onchange = async () => {
+      const f = file.files[0]; if(!f) return;
+      say("جاري رفع الصورة…");
+      try {
+        const small = await shrink(f);
+        await setDoc(doc(db,"users",user.uid,"pages","photo_"+key), {image: small});
+        photos[key] = small;
+        show(); say("الصورة اتحفظت ✓");
+      } catch { say("الصورة ما اتحفظت. جربي صورة تانية وتأكدي من النت"); }
+    };
+    const title = document.createElement("b"); title.textContent = name;
+    const goals = document.createElement("textarea"); goals.rows = 3; goals.placeholder = "أهدافي"; goals.value = item.goals || "";
+    goals.oninput = () => { item.goals = goals.value; save(); };
+    card.append(photo, title, goals);
+    return card;
+  }));
+  $("message").value = data.message || "";
+  $("quote").textContent = quotes[new Date().getDate() % quotes.length];
+}
+$("message").oninput = e => { data.message = e.target.value; save(); };
+
+onAuthStateChanged(auth, async u => {
+  user = u; loaded = false; data = {}; photos = {};
+  $("login").hidden = !!u; $("home").hidden = true; $("nav").hidden = !u;
+  if(!u) return say("");
+  say("جاري التحميل…");
+  try {
+    const snap = await getDocsFromServer(collection(db,"users",u.uid,"pages"));
+    snap.forEach(d => {
+      if(d.id === "home") data = d.data();
+      if(d.id.startsWith("photo_")) photos[d.id.slice(6)] = d.data().image;
+    });
+    loaded = true;
+    draw(); $("home").hidden = false; say("");
+  } catch { say("ما قدرنا نحمّل بياناتك. تأكدي من النت وحدّثي الصفحة"); }
+});
+
+async function enter(action){
+  say("لحظة…");
+  try { await action(auth, $("email").value.trim(), $("pass").value); }
+  catch(e){ say("ما تمت العملية: " + e.code); }
+}
+$("signIn").onclick = () => enter(signInWithEmailAndPassword);
+$("signUp").onclick = () => enter(createUserWithEmailAndPassword);
+$("reset").onclick = () => enter(async (a,email) => { await sendPasswordResetEmail(a,email); say("لو الإيميل مسجل حيصلك رابط"); });
+$("logout").onclick = () => signOut(auth);
+$("openIndex").onclick = () => $("index").showModal();
+
+$("backup").onclick = async () => {
+  try {
+    const all = {};
+    (await getDocsFromServer(collection(db,"users",user.uid,"pages"))).forEach(d => all[d.id] = d.data());
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(all,null,2)], {type:"application/json"}));
+    a.download = "apricity-backup.json"; a.click();
+    say("نزلت النسخة ✓");
+  } catch { say("ما قدرنا نعمل النسخة. جربي تاني"); }
+};
+</script>
+</body>
+</html>
